@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Image Between Words</title>
+<meta name="claude:search" content="An interactive web artwork about image description and alt text. Visitors view three illustrated scenes (a chair by a window, a night street, a plant by a concrete wall), switch between literal, atmospheric and poetic descriptions, write their own alt text, and try a words-only mode. Warm off-white editorial gallery look. Inspired by Alt Text as Poetry.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f5f1e8;--fg:#25231f;--mut:#77726a;--line:#cfc8ba;--soft:#ebe5d8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1b18;--fg:#ece6d9;--mut:#a39d91;--line:#4a463f;--soft:#292622}}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Georgia,"Times New Roman",serif;line-height:1.6;font-size:18px}
+main{max-width:760px;margin:0 auto;padding:6vh 22px 8vh}
+h1{font-weight:400;letter-spacing:.28em;font-size:clamp(1.4rem,5vw,2.1rem);margin:0;text-transform:uppercase}
+.sub{color:var(--mut);font-style:italic;margin:.4em 0 0}
+section{margin-top:9vh}
+h2{font-size:.78rem;font-weight:400;letter-spacing:.3em;color:var(--mut);margin:0 0 1.2em;text-transform:uppercase}
+.q{font-size:1.5rem;margin:0 0 1em}
+.frame{background:var(--soft);line-height:0}
+.frame svg{width:100%;height:auto;display:block}
+.frame.off{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.row{display:flex;flex-wrap:wrap;gap:.4em 1.6em;margin:1.1em 0}
+button{font:inherit;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;background:none;color:var(--mut);border:0;border-bottom:1px solid transparent;padding:.5em 0;cursor:pointer}
+button:hover{color:var(--fg)}
+button[aria-pressed="true"]{color:var(--fg);border-bottom-color:var(--fg)}
+button.act{border:1px solid var(--fg);color:var(--fg);padding:.6em 1.1em}
+button.act:hover{background:var(--fg);color:var(--bg)}
+:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+.desc{margin:1.2em 0 .3em;min-height:7.5em;max-width:34em}
+.desc.literal{font-size:1.05rem;letter-spacing:.01em}
+.desc.atmospheric{font-size:1.15rem;font-style:italic;letter-spacing:.03em}
+.desc.poetic{font-size:1.3rem;white-space:pre-line;line-height:1.9;letter-spacing:.06em}
+.desc{transition:letter-spacing .6s,font-size .4s}
+.swap{animation:fade .6s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.meta,.note{font-size:.85rem;color:var(--mut)}
+.note{font-style:italic;margin-top:1.4em}
+textarea{width:100%;min-height:7em;font:inherit;font-size:1rem;background:transparent;color:var(--fg);border:1px solid var(--line);padding:.8em;resize:vertical}
+label{display:block;margin-bottom:.5em}
+.prompt{font-style:italic;min-height:1.6em;color:var(--mut)}
+.preview{border-left:2px solid var(--line);padding-left:1em;margin:1.2em 0;min-height:2em}
+body.words .frame{margin:0}
+body.words .desc{font-size:clamp(1.5rem,5vw,2.3rem);min-height:40vh;max-width:none;line-height:1.5}
+body.words .desc.poetic{line-height:1.8}
+body.words .hidewords{display:none}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+a{color:inherit}
+.end{margin-top:12vh;text-align:center;letter-spacing:.25em;font-size:.9rem;border-top:1px solid var(--line);padding-top:3em}
+@media (prefers-reduced-motion:reduce){.swap{animation:none}.desc{transition:none}}
+@media (max-width:520px){body{font-size:17px}.row{gap:.2em 1.1em}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>The Image Between Words</h1>
+<p class="sub">An Experiment in Seeing Through Language</p>
+</header>
+
+<section id="look" aria-labelledby="h-look">
+<h2 id="h-look">Look</h2>
+<p class="q" id="question">How would you describe what you see?</p>
+
+<div class="frame" id="frame">
+<svg id="s0" viewBox="0 0 600 420" role="img" aria-label="An empty wooden chair beside a window." aria-describedby="desc">
+<rect width="600" height="420" fill="#e9e3d8"/>
+<rect y="300" width="600" height="120" fill="#b08a5e"/>
+<g stroke="#9c7852" stroke-width="2"><path d="M0 332H600M0 366H600M0 398H600M150 300V332M420 332V366M250 366V398M520 366V398"/></g>
+<rect y="292" width="600" height="8" fill="#d8d0c2"/>
+<polygon points="90,305 175,305 215,395 120,395" fill="#f5ecd2" opacity=".55"/>
+<polygon points="185,305 270,305 310,395 225,395" fill="#f5ecd2" opacity=".55"/>
+<rect x="70" y="60" width="190" height="200" fill="#f7f3ea"/>
+<g fill="#dbe7ee"><rect x="82" y="72" width="80" height="85"/><rect x="168" y="72" width="80" height="85"/><rect x="82" y="163" width="80" height="85"/><rect x="168" y="163" width="80" height="85"/></g>
+<rect x="60" y="258" width="210" height="10" fill="#f3efe6" stroke="#cfc7b8"/>
+<ellipse cx="435" cy="352" rx="75" ry="8" fill="#000" opacity=".15"/>
+<g fill="#7a5230"><rect x="390" y="145" width="10" height="140"/><rect x="470" y="145" width="10" height="140"/><rect x="388" y="145" width="94" height="12"/><rect x="384" y="284" width="10" height="66"/><rect x="476" y="284" width="10" height="66"/></g>
+<g fill="#8c6038"><rect x="400" y="168" width="70" height="16"/><rect x="400" y="196" width="70" height="16"/><rect x="400" y="224" width="70" height="16"/><rect x="380" y="268" width="110" height="16"/></g>
+</svg>
+<svg id="s1" viewBox="0 0 600 420" role="img" aria-label="A quiet street at night with a single streetlight." aria-describedby="desc" hidden>
+<defs><linearGradient id="cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd58a" stop-opacity=".7"/><stop offset="1" stop-color="#ffd58a" stop-opacity=".05"/></linearGradient></defs>
+<rect width="600" height="420" fill="#141c2c"/>
+<g fill="#0b111c"><rect y="120" width="170" height="195"/><rect x="430" y="150" width="170" height="165"/></g>
+<rect x="170" y="170" width="110" height="145" fill="#0e1522"/><rect x="280" y="200" width="150" height="115" fill="#101827"/>
+<g fill="#19233a"><rect x="20" y="150" width="22" height="30"/><rect x="70" y="150" width="22" height="30"/><rect x="120" y="150" width="22" height="30"/><rect x="20" y="210" width="22" height="30"/><rect x="120" y="210" width="22" height="30"/><rect x="195" y="200" width="20" height="26"/><rect x="235" y="200" width="20" height="26"/><rect x="300" y="226" width="20" height="26"/><rect x="540" y="180" width="22" height="30"/></g>
+<rect y="312" width="600" height="108" fill="#1a2130"/><rect y="312" width="600" height="22" fill="#242c3c"/>
+<g stroke="#2c3548" stroke-width="3"><path d="M0 380H220M300 380H520"/></g>
+<polygon points="412,138 436,138 540,336 330,336" fill="url(#cone)"/>
+<ellipse cx="435" cy="350" rx="125" ry="22" fill="#ffd88a" opacity=".3"/>
+<g fill="#05080e"><rect x="466" y="130" width="7" height="200"/><rect x="420" y="128" width="52" height="5"/></g>
+<ellipse cx="424" cy="137" rx="14" ry="5" fill="#ffe2a0"/>
+</svg>
+<svg id="s2" viewBox="0 0 600 420" role="img" aria-label="A small plant growing beside an old concrete wall." aria-describedby="desc" hidden>
+<rect width="600" height="420" fill="#a9a69f"/>
+<g stroke="#8f8c85" stroke-width="2"><path d="M200 0V340M400 0V340M0 160H600"/></g>
+<g fill="#7f7c75" opacity=".3"><ellipse cx="110" cy="90" rx="60" ry="40"/><ellipse cx="480" cy="230" rx="80" ry="50"/><rect x="90" y="0" width="14" height="130"/><ellipse cx="320" cy="60" rx="45" ry="20"/></g>
+<path d="M300 340L292 302L306 272" stroke="#5e5c57" stroke-width="3" fill="none"/>
+<rect y="338" width="600" height="82" fill="#5b4a38"/>
+<g fill="#7a6650"><ellipse cx="110" cy="370" rx="12" ry="6"/><ellipse cx="460" cy="390" rx="14" ry="6"/><ellipse cx="220" cy="400" rx="9" ry="5"/></g>
+<path d="M300 338C298 312 306 292 302 262" stroke="#4d8a3c" stroke-width="4" fill="none"/>
+<g fill="#5f9d48"><path d="M300 312C275 310 262 298 258 290C280 288 296 296 300 312Z"/><path d="M302 300C326 296 340 284 344 276C322 274 304 284 302 300Z"/><path d="M301 282C282 278 272 266 270 258C288 258 300 268 301 282Z"/><path d="M303 270C322 266 330 254 331 247C314 248 304 258 303 270Z"/></g>
+<path d="M302 262C292 250 294 238 302 230C310 238 312 250 302 262Z" fill="#4d8a3c"/>
+</svg>
+</div>
+
+<div class="row" role="group" aria-label="Choose an image" id="imgs"></div>
+<p class="vh" id="modes-l">Description mode</p>
+<div class="row" role="group" aria-labelledby="modes-l" id="modes"></div>
+
+<p class="desc" id="desc"></p>
+<p class="meta" id="count"></p>
+<p class="note">Different words can direct attention toward different details.</p>
+<div class="vh" id="live" aria-live="polite" aria-atomic="true"></div>
+</section>
+
+<section id="words" aria-labelledby="h-words">
+<h2 id="h-words">Words only</h2>
+<p>This is a writing exercise, not a simulation of blindness or of using a screen reader. It simply lets the text come forward for a moment. The image is only hidden visually; its text alternative stays in place.</p>
+<button class="act" id="wo" aria-pressed="false">Hide the image</button>
+</section>
+
+<section id="write" class="hidewords" aria-labelledby="h-write">
+<h2 id="h-write">Write</h2>
+<div class="row" role="group" aria-label="Optional writing prompts">
+<button type="button" data-p="What is essential to understanding this image?">Essential</button>
+<button type="button" data-p="What details are you choosing to emphasize?">Emphasis</button>
+<button type="button" data-p="Can you make the description shorter without losing important information?">Shorter</button>
+</div>
+<p class="prompt" id="prompt"></p>
+<label for="mine">Your alt text for this image</label>
+<textarea id="mine" autocomplete="off"></textarea>
+<p class="meta" id="mc">0 words</p>
+<h3 class="vh">Preview</h3>
+<div class="preview" id="pv"><span style="color:var(--mut)">Your description will appear here.</span></div>
+<div class="row">
+<button class="act" id="speak" type="button">Read my description</button>
+<button class="act" id="copy" type="button">Copy my description</button>
+</div>
+<p class="meta" id="status" role="status"></p>
+<p class="meta">Nothing you write is saved or sent anywhere. It disappears when you leave the page.</p>
+</section>
+
+<section id="about" class="hidewords" aria-labelledby="h-about">
+<h2 id="h-about">About</h2>
+<p>Inspired by <a href="https://alt-text-as-poetry.net/index.html" target="_blank" rel="noopener">Alt Text as Poetry</a>, a project by Bojana Coklyat and Finnegan Shannon. This is a creative exercise in image description inspired by their work. It is not an official adaptation, and it does not replace their accessibility resources. The three images are original illustrations made with inline SVG.</p>
+</section>
+
+<p class="end">TO DESCRIBE AN IMAGE IS ALSO TO MAKE A CHOICE.</p>
+</main>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var IM=[
+{n:"Chair",d:{literal:"An empty wooden chair with a slatted back stands on a plank floor beside a tall window with four panes. Daylight comes through the glass and lays pale, window-shaped patches across the floor.",
+atmospheric:"A quiet corner in daylight. The chair faces the room, unoccupied, while soft light from the window settles on the floorboards and the pale wall.",
+poetic:"The chair keeps its shape.\nBeside it, the window lets in\na measured, four-paned light\nand spreads it across the floor."}},
+{n:"Street",d:{literal:"A narrow, empty street at night, lined with dark buildings whose windows are unlit. One streetlight on the right curb casts a cone of warm light onto the pavement. Nothing else is lit.",
+atmospheric:"The street is still and mostly dark. A single lamp holds a small circle of warm light, and the rest of the road fades into blue-black.",
+poetic:"One lamp. One pool of amber on the road.\nBeyond it, everything is dark,\nand the dark stays."}},
+{n:"Plant",d:{literal:"A small green plant with five leaves grows from a crack at the base of an old gray concrete wall. The wall is stained and seamed, and a strip of bare soil lies in front of it.",
+atmospheric:"Against a large, weathered wall, one small plant is the only thing in color. The concrete is rough and blotched; the plant is slight but upright.",
+poetic:"Concrete, stained and seamed.\nAt its foot, a thin green stem\nrises from the crack\nand holds out five leaves."}}];
+var MO=["literal","atmospheric","poetic"],st={i:0,m:"literal",w:false},drafts=["","",""],t,first=true;
+function mk(box,items,fn){items.forEach(function(x,k){var b=document.createElement("button");b.type="button";b.textContent=x;b.setAttribute("aria-pressed","false");b.onclick=function(){fn(k)};box.appendChild(b)})}
+mk($("imgs"),IM.map(function(x){return x.n}),function(k){st.i=k;render(true)});
+mk($("modes"),MO,function(k){st.m=MO[k];render(true)});
+function wc(s){s=s.trim();return s?s.split(/\s+/).length:0}
+function render(say){
+IM.forEach(function(_,k){$("s"+k).hidden=k!==st.i});
+[].forEach.call($("imgs").children,function(b,k){b.setAttribute("aria-pressed",k===st.i)});
+[].forEach.call($("modes").children,function(b,k){b.setAttribute("aria-pressed",MO[k]===st.m)});
+var txt=IM[st.i].d[st.m],d=$("desc");
+d.className="desc "+st.m;
+d.textContent=txt;
+if(say){d.classList.remove("swap");void d.offsetWidth;d.classList.add("swap")}
+$("count").textContent=wc(txt)+" words · "+st.m;
+$("mine").value=drafts[st.i];upd();
+if(say&&!first){clearTimeout(t);t=setTimeout(function(){var l=$("live");l.textContent="";setTimeout(function(){l.textContent=IM[st.i].n+", "+st.m+" description: "+txt},120)},450)}
+first=false}
+function upd(){var v=$("mine").value;drafts[st.i]=v;$("mc").textContent=wc(v)+" words";
+$("pv").textContent=v.trim()||"Your description will appear here.";
+if(!v.trim())$("pv").style.color="var(--mut)";else $("pv").style.color=""}
+$("mine").addEventListener("input",upd);
+[].forEach.call(document.querySelectorAll("[data-p]"),function(b){b.onclick=function(){$("prompt").textContent=b.getAttribute("data-p")}});
+$("wo").onclick=function(){st.w=!st.w;document.body.classList.toggle("words",st.w);$("frame").classList.toggle("off",st.w);
+this.setAttribute("aria-pressed",st.w);this.textContent=st.w?"Restore the image":"Hide the image";
+$("status").textContent=""}
+var sp=$("speak"),S=window.speechSynthesis;
+if(!S||!window.SpeechSynthesisUtterance){sp.hidden=true;$("status").textContent="Speech is not available in this browser. Everything here works without sound."}
+else sp.onclick=function(){if(S.speaking){S.cancel();sp.textContent="Read my description";return}
+var v=$("mine").value.trim();if(!v){$("status").textContent="Write something first.";return}
+$("status").textContent="";var u=new SpeechSynthesisUtterance(v);u.onend=u.onerror=function(){sp.textContent="Read my description"};
+sp.textContent="Stop reading";S.speak(u)};
+$("copy").onclick=function(){var v=$("mine").value.trim(),s=$("status");if(!v){s.textContent="Nothing to copy yet.";return}
+function ok(){s.textContent="Copied."}
+function fb(){var a=document.createElement("textarea");a.value=v;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok()}catch(e){s.textContent="Copy is not available here."}document.body.removeChild(a)}
+if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(v).then(ok,fb);else fb()};
+render(false)})();
+</script>
+</body>
+</html>
